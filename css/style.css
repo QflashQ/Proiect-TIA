@@ -1,0 +1,189 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f8;
+    color: #222222;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.pagina {
+    max-width: 850px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 25px;
+}
+
+.antet {
+    background-color: #005eb8;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+}
+
+.antet h1 {
+    font-size: 22px;
+    margin: 0 0 10px 0;
+}
+
+.antet p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.autori {
+    font-size: 13px;
+    color: #e0ecff;
+}
+
+.antet-sigle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #005eb8;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+}
+
+.meniu {
+    background-color: #eeeeee;
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #cccccc;
+    margin-bottom: 20px;
+}
+
+.meniu a {
+    color: #005eb8;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+.meniu a:hover {
+    text-decoration: underline;
+}
+
+.sectiune {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dddddd;
+}
+
+h2 {
+    color: #005eb8;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-top: 0;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+.buton {
+    background-color: #005eb8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.buton:hover {
+    background-color: #004488;
+}
+
+.cutie-schema {
+    background-color: #f9f9f9;
+    border: 1px solid #cccccc;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.ascuns {
+    display: none;
+}
+
+.pas {
+    background-color: #ffffff;
+    border: 1px solid #bbbbbb;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.pas-atentie {
+    border: 2px solid #d97706;
+    background-color: #fff8eb;
+}
+
+.sageata {
+    text-align: center;
+    font-weight: bold;
+    color: #005eb8;
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #bbbbbb;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #e9eff7;
+}
+
+.calculator {
+    background-color: #f4f7fb;
+    border: 1px solid #c5d5ea;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.calculator label {
+    display: block;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.calculator input {
+    width: 150px;
+    padding: 5px;
+    margin-top: 3px;
+    border: 1px solid #999999;
+}
+
+.rezultat-calc {
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    font-size: 14px;
+}
+
+.concluzie {
+    background-color: #eef5fc;
+    padding: 12px;
+    border-left: 4px solid #005eb8;
+    margin-top: 15px;
+}

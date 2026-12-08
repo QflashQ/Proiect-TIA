@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proiect TIA - Optimizarea logisticii eMAG</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/sigla_FEAA.png.png">
+</head>
+<body>
+    <div class="pagina">
+
+        <header class="antet">
+            <h1>Optimizarea logisticii eMAG în perioadele de vârf (Black Friday & Q4)</h1>
+            <p>Proiect la disciplina <strong>Tehnologii Informaționale pentru Afaceri</strong></p>
+            <p class="autori">Studenți: Bogan Maxim și Cepoi Marius-Lucian | Coordonator: Prof. dr. D. F. | FEAA Iași, 2026</p>
+            <div class="antet-sigle">
+    <img src="images/sigla_FEAA.png.png" alt="Sigla UAIC" class="sigla">
+    <img src="images/sigla_UAIC.png.png" alt="Sigla FEAA" class="sigla">
+</div>
+        </header>
+
+        <nav class="meniu">
+            <a href="#firma">1. Firma</a>
+            <a href="#problema">2. Problema</a>
+            <a href="#flux">3. Fluxul de date</a>
+            <a href="#solutie">4. Soluția digitală</a>
+            <a href="#rezultate">5. Rezultate</a>
+        </nav>
+
+        <section id="firma" class="sectiune">
+            <h2>1. Descrierea firmei</h2>
+            <p>
+                <strong>eMAG</strong> (operată de compania <strong>Dante International S.A.</strong>, CUI 14399840) este cea mai mare platformă de comerț electronic din România, cu activitate și în Ungaria și Bulgaria.
+            </p>
+            <ul>
+                <li><strong>Statut și dimensiune:</strong> Firmă reală, întreprindere mare (înființată în 2001, sediul în Voluntari, Ilfov).</li>
+                <li><strong>Cifră de afaceri (2025):</strong> aproximativ 8,7 miliarde RON și peste 2.800 de angajați direcți.</li>
+                <li><strong>Logistică:</strong> depozite automatizate la Joița și Giurgiu, curierat Sameday și peste 5.000 de lockere easybox.</li>
+                <li><strong>Domeniul analizat:</strong> produsele vândute direct de eMAG (1P) și cele gestionate prin Fulfillment by eMAG (FBE).</li>
+            </ul>
+        </section>
+
+        <section id="problema" class="sectiune">
+            <h2>2. Problema analizată</h2>
+            <p>
+                În trimestrul 4 (Q4) și mai ales de <strong>Black Friday</strong>, volumul comenzilor crește de <strong>8 până la 15 ori</strong> față de o zi normală. Estimările făcute cu medii simple și ajustate manual în Excel duc la trei probleme principale:
+            </p>
+            <ul>
+                <li><strong>Rupturi de stoc (Stock-out):</strong> produsele foarte căutate se termină în primele 30–60 de minute, iar compania pierde vânzări.</li>
+                <li><strong>Suprastocare (Overstock):</strong> după sărbători rămân produse nevândute care blochează banii și spațiul din depozit.</li>
+                <li><strong>Blocaje în depozite:</strong> distribuirea greșită a stocurilor între regiuni încetinește recepția și livrarea coletelor.</li>
+            </ul>
+        </section>
+
+        <section id="flux" class="sectiune">
+            <h2>3. Schema fluxului de date</h2>
+            <p>Apasă pe butonul de mai jos pentru a vedea diferența dintre procesul actual și cel propus:</p>
+
+            <button class="buton" onclick="schimbaSchema()">Schimbă schema (Propus / Actual)</button>
+
+            <div id="schema-propusa" class="cutie-schema">
+                <h3>Fluxul propus (To-Be) — Integrat</h3>
+                <div class="pas">1. <strong>Surse de date:</strong> Platforma eMAG (comenzi, trafic), SAP ERP (furnizori) și WMS (stoc depozit).</div>
+                <div class="sageata">↓</div>
+                <div class="pas">2. <strong>Data Warehouse & ETL:</strong> Curățarea datelor și separarea zilelor în care nu a existat stoc.</div>
+                <div class="sageata">↓</div>
+                <div class="pas">3. <strong>Prognoză Machine Learning:</strong> Modelele Prophet și XGBoost calculează cererea pe produs, depozit și zi.</div>
+                <div class="sageata">↓</div>
+                <div class="pas">4. <strong>Dashboard BI & Alerte:</strong> Afișează stocul disponibil și semnalează produsele care riscă să se epuizeze.</div>
+                <div class="sageata">↓</div>
+                <div class="pas">5. <strong>Decizie și Comandă:</strong> Echipa de achiziții aprobă comanda către furnizor, iar marfa intră în WMS.</div>
+            </div>
+
+            <div id="schema-actuala" class="cutie-schema ascuns">
+                <h3>Fluxul actual (As-Is) — Cu fișiere Excel</h3>
+                <div class="pas">1. <strong>Extragere date:</strong> Datele sunt descărcate separat din ERP, WMS și site.</div>
+                <div class="sageata">↓</div>
+                <div class="pas">2. <strong>Prognoză de bază:</strong> Se folosesc medii mobile simple din istoricul vânzărilor.</div>
+                <div class="sageata">↓</div>
+                <div class="pas pas-atentie">3. <strong>Ajustare manuală în Excel:</strong> Managerii modifică manual cifrele pentru promoții (pot apărea erori și întârzieri).</div>
+                <div class="sageata">↓</div>
+                <div class="pas">4. <strong>Verificare stoc:</strong> Se compară manual estimarea cu stocul din depozit.</div>
+                <div class="sageata">↓</div>
+                <div class="pas">5. <strong>Comandă furnizor:</strong> Se trimite comanda și se așteaptă recepția la Joița / Giurgiu.</div>
+            </div>
+        </section>
+
+        <section id="solutie" class="sectiune">
+            <h2>4. Soluția digitală propusă</h2>
+            <p>
+                Soluția nu înlocuiește sistemele existente (ERP și WMS), ci le leagă printr-un depozit de date în Cloud, algoritmi de prognoză și un tablou de bord (Business Intelligence).
+            </p>
+
+            <table>
+                <tr>
+                    <th>Tehnologie / Model</th>
+                    <th>Ce face în proiect</th>
+                </tr>
+                <tr>
+                    <td><strong>Data Warehouse & Cloud</strong></td>
+                    <td>Adună datele din toate sistemele și oferă putere de calcul în zilele cu trafic mare.</td>
+                </tr>
+                <tr>
+                    <td><strong>Medie mobilă</strong></td>
+                    <td>Modelul simplu de referință pentru produsele cu vânzări constante.</td>
+                </tr>
+                <tr>
+                    <td><strong>Prophet</strong></td>
+                    <td>Estimează tendința și efectul sărbătorilor (Black Friday, Crăciun).</td>
+                </tr>
+                <tr>
+                    <td><strong>XGBoost</strong></td>
+                    <td>Ține cont de preț, reduceri, trafic pe site și produsele puse în Wishlist.</td>
+                </tr>
+                <tr>
+                    <td><strong>Business Intelligence (BI)</strong></td>
+                    <td>Arată managerilor ce produse trebuie comandate și explică motivul alertei.</td>
+                </tr>
+            </table>
+
+            <div class="calculator">
+                <h3>Exemplu interactiv: Verificare alertă de stoc (pe 3 zile)</h3>
+                <p>Introdu valorile pentru a vedea dacă stocul ajunge până la următoarea livrare:</p>
+                
+                <label>Stoc disponibil acum (bucăți):</label>
+                <input type="number" id="stoc" value="125">
+
+                <label>Cerere estimată pe zi (bucăți):</label>
+                <input type="number" id="cerere" value="40">
+
+                <label>Rezervă de siguranță (bucăți):</label>
+                <input type="number" id="rezerva" value="30">
+
+                <button class="buton" onclick="verificaStoc()">Calculează</button>
+
+                <p id="mesaj-stoc" class="rezultat-calc">
+                    Prag necesar: 150 bucăți. Stocul actual este 125 bucăți → <strong>Alertă: lipsesc 25 bucăți!</strong>
+                </p>
+            </div>
+        </section>
+
+        <section id="rezultate" class="sectiune">
+            <h2>5. Principalele rezultate (scenariu pilot)</h2>
+            <p>
+                Pentru testarea proiectului s-a realizat un scenariu ilustrativ pe 3 ani. Investiția inițială este estimată la <strong>180.000 EUR</strong>, iar costul anual de funcționare la <strong>45.000 EUR</strong>.
+            </p>
+
+            <table>
+                <tr>
+                    <th>Indicator urmărit</th>
+                    <th>Înainte (Referință)</th>
+                    <th>După (Pilot ilustrativ)</th>
+                    <th>Rezultat</th>
+                </tr>
+                <tr>
+                    <td>Eroarea de prognoză (WAPE)</td>
+                    <td>19,2%</td>
+                    <td>7,5%</td>
+                    <td>Scădere semnificativă a erorii</td>
+                </tr>
+                <tr>
+                    <td>Disponibilitatea produselor (Fill Rate)</td>
+                    <td>93%</td>
+                    <td>96%</td>
+                    <td>+3 puncte procentuale</td>
+                </tr>
+                <tr>
+                    <td>Rata rupturilor de stoc</td>
+                    <td>5%</td>
+                    <td>3%</td>
+                    <td>−2 puncte procentuale</td>
+                </tr>
+                <tr>
+                    <td>Timp de analiză pentru o alertă</td>
+                    <td>50 minute</td>
+                    <td>32 minute</td>
+                    <td>−18 minute economisite</td>
+                </tr>
+                <tr>
+                    <td>Rentabilitatea investiției (ROI)</td>
+                    <td>—</td>
+                    <td>58,3% la maturitate</td>
+                    <td>Investiția se recuperează în anul 3</td>
+                </tr>
+            </table>
+
+            <p class="concluzie">
+                <strong>Recomandare finală:</strong> Începerea cu un <strong>proiect pilot</strong> pe câteva categorii de produse, păstrând aprobarea umană din partea echipei de achiziții înainte de trimiterea comenzilor către furnizori.
+            </p>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
